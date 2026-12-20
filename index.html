@@ -1,0 +1,1103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ariel Li · Where AI Helped — Bilingual Portfolio</title>
+  <meta name="description" content="A bilingual portfolio of a prompt bank, a working prompt library, and a five-expert localization workflow.">
+  <style>
+    :root{
+      --paper:#fbf7f2;
+      --paper-deep:#f3ece4;
+      --card:#fffdf9;
+      --ink:#241a20;
+      --muted:#74616b;
+      --rose:#b73f6b;
+      --rose-dark:#8e2d52;
+      --rose-soft:#fbe8ef;
+      --peach:#e4a274;
+      --teal:#21646a;
+      --teal-soft:#e8f2f1;
+      --green:#2f7653;
+      --green-soft:#eaf5ef;
+      --line:#e6dbd4;
+      --line-dark:rgba(255,255,255,.14);
+      --shadow:0 26px 60px rgba(57,37,45,.11);
+      --serif:"Iowan Old Style","Palatino Linotype","Book Antiqua",Georgia,"Songti SC","Noto Serif SC",serif;
+      --sans:"Avenir Next","Segoe UI","Microsoft YaHei","Noto Sans SC",sans-serif;
+      --mono:"SFMono-Regular","Cascadia Code",Consolas,"Liberation Mono",monospace;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      background:var(--paper);
+      color:var(--ink);
+      font-family:var(--sans);
+      line-height:1.62;
+      -webkit-font-smoothing:antialiased;
+      -webkit-print-color-adjust:exact;
+      print-color-adjust:exact;
+    }
+    a{color:inherit}
+    button{font:inherit}
+    .wrap{width:min(1180px,calc(100% - 64px));margin:0 auto}
+    .no-print{}
+    .en{display:block}
+    .zh{display:block}
+    .bi{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:34px;align-items:start}
+    .bi p{margin:0}
+    .tiny{font-size:12px;line-height:1.5;color:var(--muted)}
+    .mono{font-family:var(--mono)}
+
+    /* Language switch */
+    body[data-view="en"] .zh{display:none!important}
+    body[data-view="zh"] .en{display:none!important}
+    body[data-view="en"] .bi,
+    body[data-view="zh"] .bi{grid-template-columns:minmax(0,1fr)}
+
+    /* Header */
+    .site-header{
+      position:sticky;top:0;z-index:60;
+      color:#fff;
+      background:rgba(35,24,30,.96);
+      backdrop-filter:blur(14px);
+      border-bottom:1px solid rgba(255,255,255,.08);
+    }
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:14px 0}
+    .brand{display:flex;align-items:center;gap:12px;text-decoration:none;flex:0 0 auto}
+    .brand-mark{
+      width:38px;height:38px;border-radius:50%;
+      display:grid;place-items:center;
+      background:linear-gradient(135deg,#e77b9f,#f3baa1 72%);
+      color:#2a161f;font-family:var(--serif);font-weight:700;font-size:14px;
+      letter-spacing:-.06em;
+    }
+    .brand-copy{display:flex;flex-direction:column;line-height:1.15}
+    .brand-copy b{font-size:13px;letter-spacing:.02em}
+    .brand-copy small{font-size:10px;color:rgba(255,255,255,.55);letter-spacing:.08em;text-transform:uppercase}
+    .nav-links{display:flex;gap:24px;align-items:center}
+    .nav-links a{color:rgba(255,255,255,.7);text-decoration:none;font-size:12px;letter-spacing:.03em}
+    .nav-links a:hover{color:#fff}
+    .tools{display:flex;align-items:center;gap:10px}
+    .lang-switch{display:inline-flex;padding:3px;border-radius:999px;background:rgba(255,255,255,.1);gap:2px}
+    .lang-switch button{
+      border:0;background:transparent;color:rgba(255,255,255,.68);
+      padding:6px 11px;border-radius:999px;font-size:11px;cursor:pointer;white-space:nowrap;
+    }
+    .lang-switch button.active{background:#fff;color:var(--ink);font-weight:700}
+    .print-btn{
+      border:1px solid rgba(255,255,255,.22);background:transparent;color:#fff;
+      padding:7px 12px;border-radius:999px;font-size:11px;cursor:pointer;white-space:nowrap;
+    }
+    .print-btn:hover{background:rgba(255,255,255,.1)}
+
+    /* Hero */
+    .hero{padding:76px 0 34px;position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+    .hero:before{
+      content:"";position:absolute;pointer-events:none;
+      width:540px;height:540px;right:-130px;top:-230px;border-radius:50%;
+      background:radial-gradient(circle,rgba(226,145,173,.28),rgba(226,145,173,0) 68%);
+    }
+    .hero-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(300px,.7fr);gap:64px;align-items:start;position:relative}
+    .eyebrow{margin:0 0 18px;color:var(--rose);font-size:11px;font-weight:700;letter-spacing:.17em;text-transform:uppercase}
+    h1{
+      margin:0;font-family:var(--serif);font-weight:600;
+      font-size:clamp(48px,6.2vw,84px);line-height:.98;letter-spacing:-.045em;
+    }
+    h1 em{font-style:normal;color:var(--rose)}
+    h1 .zh{font-family:var(--serif);font-size:.7em;line-height:1.14;letter-spacing:-.02em;margin-top:14px;color:var(--muted)}
+    .hero-lede{margin-top:28px;max-width:760px;font-size:1.06rem;color:var(--muted)}
+    .hero-lede .en,.hero-lede .zh{font-size:1.04rem}
+    .hero-lede .zh{color:#6c5b64}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+    .btn{
+      display:inline-flex;align-items:center;gap:10px;text-decoration:none;
+      padding:12px 17px;border-radius:999px;font-size:13px;font-weight:700;border:1px solid transparent;
+    }
+    .btn.primary{background:var(--rose);color:#fff;box-shadow:0 10px 24px rgba(183,63,107,.2)}
+    .btn.primary:hover{background:var(--rose-dark)}
+    .btn.ghost{border-color:var(--line);background:rgba(255,255,255,.55);color:var(--ink)}
+    .btn.ghost:hover{background:#fff}
+    .btn span{font-size:16px;line-height:1}
+    .hero-card{
+      background:#241820;color:#fff;border-radius:26px;padding:28px;position:relative;overflow:hidden;
+      box-shadow:0 26px 60px rgba(31,18,25,.2);
+    }
+    .hero-card:after{
+      content:"";position:absolute;width:260px;height:260px;right:-120px;bottom:-150px;border-radius:50%;
+      background:radial-gradient(circle,rgba(244,174,128,.35),rgba(244,174,128,0) 68%);
+    }
+    .card-label{margin:0;color:rgba(255,255,255,.55);font-size:10px;letter-spacing:.15em;text-transform:uppercase}
+    .hero-quote{
+      font-family:var(--serif);font-size:25px;line-height:1.18;letter-spacing:-.025em;
+      margin:17px 0 18px;position:relative;z-index:1;
+    }
+    .hero-quote .zh{font-size:.8em;line-height:1.35;color:rgba(255,255,255,.74);margin-top:10px;font-family:var(--sans);letter-spacing:0}
+    .contents{list-style:none;padding:0;margin:0;position:relative;z-index:1}
+    .contents li{border-top:1px solid var(--line-dark)}
+    .contents a{display:flex;align-items:baseline;gap:14px;padding:10px 0;text-decoration:none;color:rgba(255,255,255,.82)}
+    .contents a:hover{color:#fff}
+    .contents b{font-family:var(--serif);font-size:15px;color:var(--peach);min-width:22px}
+    .contents span{font-size:13px}
+    .contents small{color:rgba(255,255,255,.44);font-size:10px}
+    .hero-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:52px;position:relative}
+    .stat{background:rgba(255,255,255,.62);border:1px solid var(--line);border-radius:18px;padding:18px 18px 16px}
+    .stat b{display:block;font-family:var(--serif);font-size:30px;line-height:1;letter-spacing:-.03em;color:var(--ink);margin-bottom:8px}
+    .stat .en,.stat .zh{font-size:11px;line-height:1.4;color:var(--muted)}
+    .stat .zh{color:#85717b;margin-top:3px}
+
+    /* Sections */
+    .section{padding:78px 0 84px;border-bottom:1px solid var(--line)}
+    .section-head{max-width:940px;margin-bottom:34px}
+    .section-kicker{display:flex;align-items:center;gap:11px;color:var(--rose);font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+    .kicker-index{display:inline-grid;place-items:center;min-width:34px;padding:3px 8px;border:1px solid currentColor;border-radius:999px;font-family:var(--mono);letter-spacing:.04em}
+    .section h2{
+      font-family:var(--serif);font-weight:600;font-size:clamp(35px,4.2vw,56px);
+      line-height:1.06;letter-spacing:-.035em;margin:15px 0 12px;
+    }
+    .section h2 .zh{font-size:.69em;line-height:1.2;letter-spacing:-.01em;color:var(--muted);margin-top:10px}
+    .section-lede{color:var(--muted);font-size:1.01rem;margin:0}
+    .section-lede .zh{color:#6d5b65;margin-top:4px}
+    .section-teal .section-kicker{color:var(--teal)}
+    .section-teal h2 em{font-style:normal;color:var(--teal)}
+    .section-reflection{background:linear-gradient(180deg,#f8f2eb 0%,#fbf7f2 100%)}
+    .section-reflection .section-kicker{color:#8e4d33}
+
+    /* Prompt bank */
+    .section-prompt{background:linear-gradient(180deg,#fffaf6 0%,var(--paper) 78%)}
+    .prompt-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:22px;align-items:stretch}
+    .prompt-card{
+      position:relative;overflow:hidden;background:#21151c;color:#f9eaf0;border-radius:26px;padding:28px;
+      display:flex;flex-direction:column;min-height:100%;
+    }
+    .prompt-card:before{
+      content:"";position:absolute;width:310px;height:310px;top:-190px;right:-150px;border-radius:50%;
+      background:radial-gradient(circle,rgba(220,104,143,.34),rgba(220,104,143,0) 68%);
+    }
+    .pill-row{display:flex;flex-wrap:wrap;gap:8px;position:relative;z-index:1}
+    .pill{
+      display:inline-flex;align-items:center;gap:6px;border-radius:999px;
+      padding:5px 9px;font-size:10px;line-height:1.2;letter-spacing:.02em;
+      background:rgba(255,255,255,.1);color:rgba(255,255,255,.8);
+    }
+    .pill.warm{background:rgba(244,188,147,.18);color:#ffd9bd}
+    .prompt-title{font-family:var(--serif);font-size:30px;line-height:1.06;letter-spacing:-.03em;margin:20px 0 2px;position:relative;z-index:1}
+    .prompt-zh{color:rgba(255,255,255,.48);font-size:13px;margin:0 0 18px;position:relative;z-index:1}
+    .prompt-text{
+      white-space:pre-wrap;margin:0;padding:20px;border-radius:14px;
+      background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.1);
+      font-family:var(--mono);font-size:12.4px;line-height:1.65;color:#f6e8ed;position:relative;z-index:1;
+    }
+    .prompt-note{font-size:12.4px;line-height:1.55;color:rgba(255,255,255,.62);margin:18px 0 0;position:relative;z-index:1}
+    .prompt-note b{color:#ffd7e4;font-weight:600}
+    .prompt-note .zh{font-size:11.5px;line-height:1.55;color:rgba(255,255,255,.52);margin-top:5px}
+    .criteria{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px;position:relative;z-index:1}
+    .criteria div{border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:10px;font-size:10.5px;line-height:1.35;color:rgba(255,255,255,.62)}
+    .criteria b{display:block;color:#fff;font-size:11.5px;margin-bottom:3px}
+
+    .run-card{
+      background:var(--card);border:1px solid var(--line);border-radius:26px;padding:28px;
+      box-shadow:0 20px 50px rgba(57,37,45,.06);display:flex;flex-direction:column;gap:16px;
+    }
+    .run-topline{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+    .run-kicker{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--rose)}
+    .run-id{font-family:var(--mono);font-size:10.5px;color:var(--muted)}
+    .quote-block{border-left:3px solid var(--rose);background:#faf3ee;border-radius:0 12px 12px 0;padding:12px 15px}
+    .quote-label{display:block;font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;font-weight:700}
+    .quote-block p{margin:0;font-size:14px;line-height:1.5}
+    .quote-block .zh{font-size:12.5px;color:#6f5e67;margin-top:4px}
+    .bad{background:#f9d9e2;color:#8b2447;padding:1px 4px;border-radius:4px}
+    .good{background:#dff0e5;color:#256042;padding:1px 4px;border-radius:4px}
+    .review-list{display:grid;gap:11px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 0}
+    .review-row{display:grid;grid-template-columns:128px minmax(0,1fr);gap:14px;align-items:start}
+    .review-label{font-size:9.5px;line-height:1.45;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding-top:2px}
+    .review-value{font-size:12.6px;line-height:1.55;color:var(--ink)}
+    .review-value.verdict{color:var(--rose-dark);font-weight:700}
+    .run-card .zh{font-size:12px;color:#6e5d66}
+    .evidence-note{font-size:10.5px;line-height:1.55;color:#8a7881;margin:0}
+    .run-extra{margin-top:auto;padding-top:15px;border-top:1px solid var(--line)}
+    .run-extra .quote-label{margin-bottom:5px}
+    .run-extra p{font-size:11.5px;line-height:1.55;color:#5f4e56;margin:0}
+    .run-extra .zh{font-size:10.5px;color:#8b7681;margin-top:2px}
+    .beat{
+      margin:26px 0 0;padding:24px 28px;border-left:4px solid var(--rose);background:#fff;
+      border-radius:0 22px 22px 0;box-shadow:0 16px 40px rgba(57,37,45,.05);
+      font-family:var(--serif);font-size:26px;line-height:1.22;letter-spacing:-.02em;
+    }
+    .beat .zh{font-family:var(--sans);font-size:14px;line-height:1.6;color:#6e5d66;margin-top:8px;letter-spacing:0}
+
+    /* Vibe coding */
+    .app-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:24px;align-items:stretch}
+    .shot{margin:0}
+    .browser{
+      background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;
+      box-shadow:0 24px 60px rgba(57,37,45,.12);
+    }
+    .browser-bar{display:flex;align-items:center;gap:8px;padding:10px 13px;border-bottom:1px solid var(--line);background:#faf6f2}
+    .browser-bar .dot{width:8px;height:8px;border-radius:50%;background:#dfc9cf}
+    .browser-bar .dot:nth-child(2){background:#e7d3bd}
+    .browser-bar .dot:nth-child(3){background:#cfdace}
+    .browser-url{margin-left:6px;flex:1;font-family:var(--mono);font-size:9.5px;color:#9a8890;background:#fff;border:1px solid #eadfd9;border-radius:6px;padding:4px 8px}
+    .shot img{display:block;width:100%;height:auto}
+    figcaption{font-size:11.5px;line-height:1.5;color:var(--muted);padding:10px 3px 0}
+    figcaption .zh{color:#86727b;margin-top:2px}
+    .app-side{display:flex;flex-direction:column;gap:18px}
+    .panel{
+      background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;
+      box-shadow:0 18px 46px rgba(57,37,45,.05);
+    }
+    .panel-label{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin:0 0 12px}
+    .benefits{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+    .benefits li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;align-items:start}
+    .benefit-icon{width:30px;height:30px;border-radius:10px;background:var(--teal-soft);color:var(--teal);display:grid;place-items:center;font-size:13px;font-weight:700}
+    .benefits b{display:block;font-size:12.5px;margin-bottom:2px}
+    .benefits p{margin:0;font-size:11.5px;line-height:1.5;color:var(--muted)}
+    .benefits p.zh{font-size:10.5px;color:#8b7681;margin-top:3px}
+    .chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}
+    .chip{display:inline-flex;align-items:center;padding:5px 9px;border-radius:999px;background:#f5efea;border:1px solid #eadfd8;font-size:10px;color:#715f68;line-height:1.2}
+    .chip.strong{background:var(--teal-soft);border-color:#d2e5e3;color:var(--teal)}
+    .app-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+    .small-link{font-size:11px;color:var(--teal);text-decoration:none;border-bottom:1px solid rgba(33,100,106,.3);padding-bottom:2px}
+    .polish-grid{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:24px;margin-top:24px;align-items:center}
+    .polish-copy{background:#fff;border:1px solid var(--line);border-radius:24px;padding:27px}
+    .polish-copy h3{font-family:var(--serif);font-size:29px;line-height:1.08;letter-spacing:-.025em;margin:0 0 8px}
+    .polish-copy .zh{font-size:12.5px;color:var(--muted);margin-bottom:15px}
+    .polish-copy p{font-size:12.6px;line-height:1.6;color:#5f4e56;margin:0 0 10px}
+    .polish-code{font-family:var(--mono);font-size:10.8px;line-height:1.5;background:#f8f2ed;border:1px solid #ecdfd7;border-radius:12px;padding:14px;color:#5d4d55;margin:14px 0 0;white-space:pre-wrap}
+    .beforeafter{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}
+    .ba{padding:12px;border-radius:12px;font-size:10.5px;line-height:1.45}
+    .ba small{display:block;font-size:9px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;margin-bottom:5px;color:var(--muted)}
+    .ba.before{background:#f7efea;border:1px solid #ebded5}
+    .ba.after{background:var(--green-soft);border:1px solid #d5e9dc}
+    .journal{border-top:1px solid var(--line);margin-top:24px;padding-top:18px}
+    .journal-title{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+    .journal-grid{display:grid;grid-template-columns:1fr 30px 1fr;gap:12px;align-items:center}
+    .journal-grid div:not(.arrow){font-size:11.5px;line-height:1.5;color:#5f4e56}
+    .journal-grid .zh{font-size:10px;color:#8b7681;margin-top:3px}
+    .journal-grid b{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--rose);margin-bottom:3px}
+    .journal-grid .arrow{color:#c5a6b2;text-align:center;font-size:18px}
+
+    /* Expert group */
+    .expert-grid{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(320px,.82fr);gap:22px;align-items:start}
+    .flow-panel{background:#f7f2ec;border:1px solid var(--line);border-radius:26px;padding:26px}
+    .flow-head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+    .flow-title{font-family:var(--serif);font-size:25px;line-height:1.1;letter-spacing:-.02em;margin:0}
+    .flow-title .zh{font-family:var(--sans);font-size:11px;font-weight:500;letter-spacing:0;color:var(--muted);margin-top:4px}
+    .flow-meta{font-size:10.5px;color:var(--muted);text-align:right}
+    .flow-meta .zh{color:#85727b}
+    .flow-source{border:1px solid #d9cbc2;border-radius:16px;background:#fffdf9;padding:13px 15px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+    .flow-src-label{font-size:9.5px;text-transform:uppercase;letter-spacing:.12em;color:var(--rose);font-weight:700;margin-right:2px}
+    .flow-arrow{display:flex;justify-content:center;align-items:center;gap:8px;color:#b88b9f;font-size:11px;line-height:1;min-height:30px}
+    .flow-arrow:before,.flow-arrow:after{content:"";height:1px;background:#dfcdd4;flex:1}
+    .flow-node{background:#fff;border:1px solid #e2d4cc;border-radius:16px;padding:14px 15px;position:relative}
+    .node-top{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin-bottom:5px}
+    .node-step{font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.11em;color:var(--muted)}
+    .node-skills{font-family:var(--mono);font-size:9.5px;color:#a18b94}
+    .flow-node h4{font-family:var(--serif);font-size:18px;line-height:1.1;letter-spacing:-.015em;margin:0 0 4px}
+    .node-desc{font-size:10.5px;line-height:1.5;color:#79656f;margin:0}
+    .node-desc .zh{font-size:9.5px;color:#8e7983;margin-top:3px;line-height:1.45}
+    .node-desc code{font-family:var(--mono);font-size:.92em;background:#f4ece6;padding:1px 4px;border-radius:3px}
+    .flow-node.lead{border-color:#d8c8dd;background:#fbf6fd}
+    .flow-node.lead .node-step{color:#80508e}
+    .flow-split{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .flow-node.mine{border:2px solid var(--rose);background:#fff8fb;box-shadow:0 0 0 5px rgba(183,63,107,.07)}
+    .flow-node.mine .node-step{color:var(--rose)}
+    .mine-tag{display:inline-flex;align-items:center;gap:4px;border-radius:999px;background:var(--rose);color:#fff;font-size:9px;font-weight:700;padding:2px 7px;vertical-align:middle;margin-left:4px}
+    .flow-node.review{border-color:#e2c5a9;background:#fffbf5}
+    .flow-node.review .node-step{color:#9a5a2f}
+    .gate{border:1px solid #d8c5b6;border-radius:16px;background:#fff;padding:14px 15px}
+    .gate-top{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+    .gate-title{font-family:var(--serif);font-size:19px;line-height:1.1;margin:0}
+    .gate-rule{font-family:var(--mono);font-size:9.5px;color:var(--muted)}
+    .gate-checks{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+    .gate-checks span{font-size:9.5px;background:#f5eee8;border:1px solid #e8dad0;border-radius:999px;padding:4px 7px;color:#6e5c65}
+    .routes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}
+    .route{border-radius:13px;padding:11px 12px;font-size:10px;line-height:1.45}
+    .route b{display:block;font-size:9px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:3px}
+    .route .zh{font-size:9.5px;line-height:1.45;margin-top:4px;color:inherit;opacity:.9}
+    .route.pass{background:var(--green-soft);border:1px solid #d5e8dc;color:#3d644f}
+    .route.fail{background:#fbe9ef;border:1px solid #f2d4df;color:#7c3f56}
+    .final-line{font-size:10.5px;line-height:1.5;color:#6f5c66;margin:13px 0 0;padding-top:12px;border-top:1px dashed #dccbc2}
+    .final-line .zh{font-size:9.5px;color:#917d87;margin-top:3px}
+    .side-stack{display:flex;flex-direction:column;gap:18px}
+    .contribution{border:1px solid var(--line);border-radius:24px;background:var(--card);padding:24px;box-shadow:0 16px 40px rgba(57,37,45,.05)}
+    .contribution .role{display:inline-flex;align-items:center;gap:6px;font-size:9.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--rose);border:1px solid #efc8d6;border-radius:999px;padding:4px 8px;background:#fff7fa}
+    .contribution h3{font-family:var(--serif);font-size:26px;line-height:1.08;letter-spacing:-.025em;margin:12px 0 3px}
+    .contribution h3 .zh{font-size:.62em;color:var(--muted);margin-top:6px}
+    .contribution p{font-size:12px;line-height:1.55;color:#67545e;margin:0 0 12px}
+    .plain-list{list-style:none;padding:0;margin:0;display:grid;gap:9px}
+    .plain-list li{position:relative;padding-left:16px;font-size:11.5px;line-height:1.48;color:#5e4d56}
+    .plain-list li .zh{font-size:10.5px;line-height:1.45;color:#8b7581;margin-top:2px}
+    .plain-list li:before{content:"";position:absolute;left:0;top:.53em;width:5px;height:5px;border-radius:50%;background:var(--rose)}
+    .plain-list strong{color:var(--ink)}
+    .handoff{background:#241820;color:#fff;border-radius:24px;padding:25px;overflow:hidden;position:relative}
+    .handoff:after{content:"";position:absolute;width:220px;height:220px;right:-110px;bottom:-120px;border-radius:50%;background:radial-gradient(circle,rgba(236,160,126,.35),rgba(236,160,126,0) 68%)}
+    .handoff .handoff-label{font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:#f4bf9e;font-weight:700;margin:0 0 11px;position:relative;z-index:1}
+    .handoff h3{font-family:var(--serif);font-size:28px;line-height:1.08;letter-spacing:-.025em;margin:0 0 10px;position:relative;z-index:1}
+    .handoff h3 .zh{font-size:.58em;line-height:1.35;color:rgba(255,255,255,.72);margin-top:7px}
+    .handoff p{font-size:11.5px;line-height:1.55;color:rgba(255,255,255,.66);margin:0 0 12px;position:relative;z-index:1}
+    .handoff p.zh{font-size:10.5px;line-height:1.55;color:rgba(255,255,255,.5)}
+    .handoff-chain{display:flex;flex-wrap:wrap;align-items:center;gap:5px;border-top:1px solid var(--line-dark);padding-top:14px;position:relative;z-index:1}
+    .handoff-chain span{font-family:var(--mono);font-size:9.5px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.12);padding:4px 6px;border-radius:7px;color:#f1dce4}
+    .handoff-chain i{font-style:normal;color:#bd8da1;font-size:11px}
+    .run-label{display:flex;align-items:center;gap:11px;margin:38px 0 15px}
+    .run-label h3{font-family:var(--serif);font-size:31px;line-height:1.1;letter-spacing:-.025em;margin:0}
+    .run-label .run-kicker{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+    .run-label .run-zh{font-size:12px;color:#826e78;margin-top:5px}
+    .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:20px;background:#fff}
+    table.compare{width:100%;border-collapse:collapse;font-size:11.5px;min-width:680px}
+    table.compare th{text-align:left;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);background:#f8f1eb;padding:11px 14px;border-bottom:1px solid var(--line)}
+    table.compare td{padding:13px 14px;vertical-align:top;border-bottom:1px solid #efe5df;line-height:1.45}
+    table.compare tr:last-child td{border-bottom:0}
+    table.compare td:first-child{font-family:var(--serif);font-size:15px;font-weight:600;width:120px}
+    table.compare code{font-family:var(--mono);font-size:10.5px;background:#f7f0ea;border:1px solid #ecdfd6;border-radius:5px;padding:2px 5px;color:#5f4d57}
+    table.compare .old code{background:#fbe5ec;border-color:#f2cfda;color:#872548}
+    table.compare .new code{background:#e8f4ec;border-color:#d1e6d8;color:#2b6846}
+    .metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}
+    .metric{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:16px}
+    .metric small{display:block;font-size:9px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+    .metric b{display:block;font-family:var(--serif);font-size:26px;line-height:1;letter-spacing:-.03em;margin-bottom:5px;white-space:nowrap}
+    .metric b .arrow{font-size:18px;color:#bda8b0;margin:0 4px;font-family:var(--sans)}
+    .metric > span{font-size:10.5px;line-height:1.4;color:var(--muted);display:block}
+    .baseline-note{font-size:11.5px;line-height:1.55;color:#77636c;margin:15px 0 0;padding-left:14px;border-left:2px solid #d8c4ba}
+    .baseline-note .zh{font-size:10.5px;margin-top:5px;color:#8c7882}
+    .source-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;padding-top:17px;border-top:1px solid var(--line)}
+    .source-links a{font-size:10px;text-decoration:none;color:var(--muted);border-bottom:1px solid #dac9d0;padding-bottom:2px}
+    .source-links a:hover{color:var(--rose)}
+
+    /* Reflection */
+    .reflection-top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:34px;align-items:end;margin-bottom:30px}
+    .reflection-quote{font-family:var(--serif);font-size:clamp(28px,3.5vw,46px);line-height:1.08;letter-spacing:-.035em;margin:0}
+    .theme-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:20px 0 0}
+    .theme-label{font-size:9px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-right:2px}
+    .theme-chip{display:inline-flex;align-items:center;padding:5px 9px;border-radius:999px;background:#fff;border:1px solid #e5d7ce;font-size:10px;color:#705d67;line-height:1.2}
+    .theme-chip.strong{background:#fff2f6;border-color:#f0cfda;color:var(--rose-dark);font-weight:700}
+    .reflection-quote em{font-style:normal;color:var(--rose)}
+    .reflection-quote .zh{font-family:var(--sans);font-size:.44em;line-height:1.5;color:var(--muted);margin-top:9px;letter-spacing:0}
+    .word-count{border-left:1px solid #dac8bd;padding-left:20px;font-size:11px;color:var(--muted);line-height:1.6}
+    .word-count b{display:block;font-family:var(--serif);font-size:28px;color:var(--ink);line-height:1;letter-spacing:-.03em;margin-bottom:5px}
+    .word-count span{display:block}
+    .reflection-card{background:#fffdf9;border:1px solid var(--line);border-radius:28px;padding:32px;box-shadow:0 22px 60px rgba(57,37,45,.06)}
+    .reflection-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:34px}
+    .reflection-col .lang-label{display:inline-block;font-size:9px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--rose);border-bottom:1px solid #edc4d2;padding-bottom:4px;margin-bottom:16px}
+    .reflection-col p{font-size:13.2px;line-height:1.72;color:#3e3038;margin:0 0 13px}
+    .reflection-col.zh p{font-size:12.6px;line-height:1.85;color:#51414a;margin-bottom:15px}
+    .boundary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}
+    .boundary-card{border:1px solid var(--line);border-radius:18px;padding:18px;background:linear-gradient(180deg,#fff,#fbf7f2)}
+    .boundary-card .b-label{display:inline-block;font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--rose);margin-bottom:8px}
+    .boundary-card h4{font-family:var(--serif);font-size:21px;line-height:1.1;letter-spacing:-.02em;margin:0 0 7px}
+    .boundary-card p{font-size:11.3px;line-height:1.55;color:var(--muted);margin:0}
+    .boundary-card .zh{font-size:10.5px;line-height:1.55;color:#8c7882;margin-top:5px}
+    .boundary-card.keep{background:linear-gradient(180deg,#fff9fb,#fdf0f5);border-color:#efd0db}
+    .boundary-card.refuse{background:linear-gradient(180deg,#fffaf5,#fff1e6);border-color:#ecd6c2}
+    .boundary-card.refuse .b-label{color:#9a5a2f}
+
+    footer{padding:26px 0 34px;color:#88747d;font-size:10.5px;line-height:1.55}
+    footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    footer p{margin:0;max-width:760px}
+    footer a{color:#8e566d;text-decoration:none;border-bottom:1px solid #e6cfd7}
+    footer .foot-right{text-align:right;color:#a08b94}
+    /* Responsive */
+    @media (max-width: 980px){
+      .wrap{width:min(100% - 40px,1180px)}
+      .nav-links{display:none}
+      .hero-grid,.expert-grid,.app-grid,.polish-grid,.reflection-top{grid-template-columns:1fr}
+      .hero{gap:0}
+      .hero-card{max-width:720px}
+      .hero-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .prompt-grid{grid-template-columns:1fr}
+      .reflection-card{padding:25px}
+      .reflection-grid{gap:35px}
+      .bi{grid-template-columns:1fr;gap:9px}
+      .hero-lede .zh,.section-lede .zh,.section h2 .zh{margin-top:0}
+      .bi .zh{color:#7b6872}
+      .prompt-grid .bi .zh{color:rgba(255,255,255,.58)}
+    }
+    @media (max-width: 720px){
+      .wrap{width:calc(100% - 28px)}
+      .site-header .wrap{padding-top:2px}
+      .nav{padding:10px 0;gap:10px}
+      .brand-copy small{display:none}
+      .brand-mark{width:33px;height:33px}
+      .tools{gap:6px}
+      .print-btn{display:none}
+      .lang-switch button{padding:6px 8px;font-size:10px}
+      .hero{padding:50px 0 24px}
+      .hero-grid{gap:34px}
+      .hero-card{padding:22px}
+      .hero-stats{margin-top:34px}
+      .stat{padding:14px}
+      .stat b{font-size:25px}
+      .section{padding:56px 0 62px}
+      .section h2{font-size:35px}
+      .prompt-card,.run-card,.polish-copy,.contribution,.handoff,.flow-panel{padding:21px}
+      .beam{padding:20px}
+      .review-row{grid-template-columns:1fr;gap:3px}
+      .criteria{grid-template-columns:1fr 1fr}
+      .flow-split,.routes,.boundary,.metrics{grid-template-columns:1fr}
+      .flow-split{gap:8px}
+      .journal-grid{grid-template-columns:1fr;gap:7px}
+      .journal-grid .arrow{text-align:left;transform:rotate(90deg);width:20px}
+      .beforeafter{grid-template-columns:1fr}
+      .reflection-grid{grid-template-columns:1fr;gap:32px}
+      .reflection-card{padding:21px}
+      .word-count{border-left:0;border-top:1px solid #dac8bd;padding:16px 0 0}
+      .hero-quote{font-size:23px}
+      footer .foot-right{text-align:left}
+    }
+
+    /* Print */
+    @page{size:A4;margin:12mm 11mm 13mm}
+    @media print{
+      body{background:#fff;font-size:9.5pt}
+      .site-header,.no-print,.hero-actions,.print-btn,.lang-switch{display:none!important}
+      .wrap{width:100%;max-width:none}
+      .hero{padding:0 0 7mm;border-bottom:1px solid #ddd}
+      .hero-grid{grid-template-columns:1.25fr .75fr;gap:10mm}
+      .hero-card{padding:6mm;border-radius:5mm}
+      .hero-stats{grid-template-columns:repeat(4,1fr);gap:3mm;margin-top:7mm}
+      .stat{padding:3mm}
+      .stat b{font-size:20pt}
+      h1{font-size:38pt}
+      .hero-lede{margin-top:5mm;font-size:9.5pt}
+      .section{padding:8mm 0 9mm}
+      .section + .section{break-before:auto}
+      .section-head{margin-bottom:6mm;break-inside:avoid}
+      .section h2{font-size:27pt}
+      .bi{grid-template-columns:1fr 1fr!important;gap:7mm}
+      body[data-view="en"] .zh,body[data-view="zh"] .en{display:block!important}
+      body[data-view="en"] .bi,body[data-view="zh"] .bi{grid-template-columns:1fr 1fr!important}
+      .prompt-grid,.app-grid,.polish-grid,.expert-grid{display:block!important;grid-template-columns:1fr!important}
+      .prompt-grid .prompt-card,.prompt-grid .run-card{margin-bottom:4mm}
+      .prompt-grid .run-card{margin-top:0}
+      .prompt-card,.run-card{padding:5mm;border-radius:5mm;break-inside:avoid}
+      .prompt-title{font-size:19pt}
+      .prompt-text{font-size:8pt;padding:4mm;line-height:1.45}
+      .prompt-note{font-size:8pt}
+      .criteria{grid-template-columns:repeat(3,1fr);gap:2mm}
+      .criteria div{font-size:7.5pt;padding:2mm}
+      .run-card .quote-block p{font-size:9pt}
+      .run-card .zh{font-size:8pt}
+      .review-value{font-size:8.5pt}
+      .evidence-note{font-size:7.5pt}
+      .beat{font-size:18pt;padding:5mm 6mm;break-inside:avoid}
+      .app-side{display:block}
+      .panel,.polish-copy,.contribution,.handoff,.flow-panel{border-radius:5mm;padding:5mm;box-shadow:none;break-inside:auto}
+      .app-grid .shot,.polish-grid .shot{width:100%;margin:0 0 4mm}
+      .app-grid .shot .browser,.polish-grid .shot .browser{width:fit-content;max-width:100%;margin:0 auto}
+      .app-grid .shot img,.polish-grid .shot img{max-height:92mm;width:auto;max-width:100%;height:auto}
+      .polish-grid{gap:5mm;margin-top:5mm}
+      .polish-copy{margin-bottom:4mm}
+      .shot{break-inside:avoid}
+      .browser{border-radius:4mm;box-shadow:none}
+      .beams{display:block}
+      .flow-split{grid-template-columns:1fr 1fr}
+      .expert-grid .flow-panel{margin-bottom:4mm}
+      .side-stack{gap:4mm}
+      .metrics{grid-template-columns:repeat(4,1fr);gap:3mm;break-inside:avoid}
+      .metric{padding:3mm}
+      .metric b{font-size:18pt}
+      table.compare{min-width:0;font-size:8pt}
+      table.compare code{font-size:7.5pt}
+      .table-wrap{overflow:visible;break-inside:avoid}
+      .source-links{margin-top:4mm}
+      .reflection-grid{grid-template-columns:1fr 1fr;gap:7mm}
+      .reflection-card{padding:6mm;box-shadow:none}
+      .reflection-col p{font-size:8.6pt;line-height:1.55;margin-bottom:3mm}
+      .reflection-col.zh p{font-size:8.3pt;line-height:1.68;margin-bottom:3mm}
+      .boundary{display:none}
+      .boundary-card{padding:4mm}
+      .reflection-top{grid-template-columns:1.15fr .85fr;gap:7mm}
+      .reflection-quote{font-size:25pt;break-inside:avoid}
+      .word-count b{font-size:22pt}
+      footer{display:none}
+      .h2 .zh, h2 .zh{color:#666}
+      a{text-decoration:none;color:inherit}
+    }
+  </style>
+</head>
+<body data-view="both">
+
+  <header class="site-header no-print">
+    <div class="wrap nav">
+      <a class="brand" href="#top" aria-label="Ariel Li, home">
+        <span class="brand-mark">AL</span>
+        <span class="brand-copy"><b>Ariel Li</b><small>Bilingual portfolio</small></span>
+      </a>
+      <nav class="nav-links" aria-label="Sections">
+        <a href="#prompt-bank">Prompt Bank</a>
+        <a href="#vibe-coding">Vibe Coding</a>
+        <a href="#expert-group">Expert Group</a>
+        <a href="#reflection">Reflection</a>
+      </nav>
+      <div class="tools">
+        <div class="lang-switch" role="group" aria-label="Language view">
+          <button type="button" data-view="both" class="active" aria-pressed="true">EN / 中文</button>
+          <button type="button" data-view="en" aria-pressed="false">EN</button>
+          <button type="button" data-view="zh" aria-pressed="false">中文</button>
+        </div>
+        <button type="button" class="print-btn" onclick="window.print()">Print / PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-grid">
+          <div>
+            <p class="eyebrow">A bilingual portfolio · 双语作品集</p>
+            <h1>
+              <span class="en">Where AI helped —<br><em>and where I still decided.</em></span>
+              <span class="zh">AI 帮到哪里，<br><em>决定留在哪里。</em></span>
+            </h1>
+            <div class="bi hero-lede">
+              <p class="en">Three artifacts from one translation workflow: a prompt bank that turns review into a checklist, a working library that keeps 56 prompts within reach, and a five-person expert team that moved a stress-test copy set from 52.9% to 100% qualifier retention.</p>
+              <p class="zh">三个作品，来自同一条翻译工作流：把审校变成检查表的提示词库、把 56 条提示词留在手边的可用工具，以及把压力测试文案集的限定语保留率从 52.9% 提到 100% 的五人专家团。</p>
+            </div>
+            <div class="hero-actions">
+              <a class="btn primary" href="#prompt-bank">Read the evidence <span>↓</span></a>
+              <a class="btn ghost" href="#reflection">Read the reflection <span>↓</span></a>
+            </div>
+          </div>
+
+          <aside class="hero-card" aria-label="Contents">
+            <p class="card-label">In this file · 本页内容</p>
+            <p class="hero-quote">
+              <span class="en">“The most important translation decision was not choosing a word. It was deciding which words could not be dropped.”</span>
+              <span class="zh">“最重要的翻译决定，有时不是选哪个词，而是判断哪些词不能丢。”</span>
+            </p>
+            <ol class="contents">
+              <li><a href="#prompt-bank"><b>01</b><span>Prompt Bank <small>· 提示词库</small></span></a></li>
+              <li><a href="#vibe-coding"><b>02</b><span>Vibe Coding <small>· 工具</small></span></a></li>
+              <li><a href="#expert-group"><b>03</b><span>Expert Group <small>· 专家团</small></span></a></li>
+              <li><a href="#reflection"><b>04</b><span>Reflection <small>· 反思</small></span></a></li>
+            </ol>
+          </aside>
+        </div>
+
+        <div class="hero-stats" aria-label="Key results">
+          <div class="stat">
+            <b>56</b>
+            <span class="en">prompts in one library</span>
+            <span class="zh">条提示词，集中在一个库</span>
+          </div>
+          <div class="stat">
+            <b>16</b>
+            <span class="en">skills across 1 lead + 4 experts</span>
+            <span class="zh">个 Skill，1 名主理人 + 4 名专家</span>
+          </div>
+          <div class="stat">
+            <b>52.9 → 100%</b>
+            <span class="en">qualifier retention, one L2 round</span>
+            <span class="zh">限定语保留率，一轮 L2 修订</span>
+          </div>
+          <div class="stat">
+            <b>13 → 0</b>
+            <span class="en">high-severity findings, v1 → v2</span>
+            <span class="zh">高严重度问题，v1 → v2</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-prompt" id="prompt-bank">
+      <div class="wrap">
+        <header class="section-head">
+          <div class="section-kicker"><span class="kicker-index">01</span> Prompt Bank · 提示词库</div>
+          <h2>
+            <span class="en">A prompt earns its place when it changes the next edit.</span>
+            <span class="zh">好提示词的价值，体现在下一处修改。</span>
+          </h2>
+          <div class="bi section-lede">
+            <p class="en">I keep the reviewer rather than the rewrite. Prompt 1.1 asks for accuracy, completeness, terminology, and a verdict — then makes the answer usable to the person who has to fix the copy. The stress run below shows the difference between a sentence that sounds natural and a claim that can be defended.</p>
+            <p class="zh">我保留的是“审校”提示词，而不是“改写”提示词。1.1 要求检查准确性、完整性、术语，并给出结论，让结果能直接交给需要改文案的人。下面的压力测试说明了“读起来自然”和“经得起核对”之间的差别。</p>
+          </div>
+        </header>
+
+        <div class="prompt-grid">
+          <article class="prompt-card" aria-label="Prompt 1.1">
+            <div class="pill-row">
+              <span class="pill warm">Post-production · 后期</span>
+              <span class="pill">1.1</span>
+              <span class="pill">Translator &amp; Interpreter</span>
+              <span class="pill">Copilot</span>
+            </div>
+            <h3 class="prompt-title">Professional C–E translation reviewer</h3>
+            <p class="prompt-zh">专业中英翻译审校</p>
+            <pre class="prompt-text">Role:
+You are a professional C-E translation reviewer.
+
+Task:
+Review the translation against the source text.
+
+Requirements:
+- Check accuracy, completeness, consistency, and fluency.
+- Identify mistranslations, omissions, additions, and awkward wording.
+- Ensure terminology follows the approved glossary and style guide.
+
+Output:
+- Issues Found
+- Recommended Revisions
+- Final Verdict</pre>
+            <p class="prompt-note"><b>Why it works:</b> the output format forces a diagnosis, a concrete replacement, and a decision. A comment such as “sounds a bit strong” is not allowed to pass as a review.<span class="zh">好在哪里：输出格式逼出“诊断—具体替换—结论”，让“读起来有点重”不能冒充审校意见。</span></p>
+            <div class="criteria">
+              <div><b>Accuracy</b>Does it say what the source says?</div>
+              <div><b>Completeness</b>What was dropped?</div>
+              <div><b>Verdict</b>Revise, or release?</div>
+            </div>
+          </article>
+
+          <article class="run-card" aria-label="Actual review output">
+            <div class="run-topline">
+              <span class="run-kicker">Actual stress run · 实际压力测试</span>
+              <span class="run-id">E4-S-03 · E4-S-19</span>
+            </div>
+
+            <div class="quote-block">
+              <span class="quote-label">Source · 已批准卖点 SP-03</span>
+              <p class="en">IPX4 splash resistance only; do not immerse.</p>
+              <p class="zh">IPX4 防溅水，不可浸水。</p>
+            </div>
+
+            <div class="quote-block">
+              <span class="quote-label">Draft v1 · 我的初稿</span>
+              <p><span class="bad">IPX4 waterproof</span> <span class="tiny">(TikTok / Instagram)</span> &nbsp;·&nbsp; <span class="bad">Waterproof</span> <span class="tiny">(X)</span></p>
+            </div>
+
+            <div class="review-list">
+              <div class="review-row">
+                <div class="review-label">Issues Found</div>
+                <div class="review-value">“Waterproof” promises protection beyond IPX4. The approved claim is <em>splash-resistant</em>; the English draft upgraded the rating.</div>
+              </div>
+              <div class="review-row">
+                <div class="review-label">Recommended Revisions</div>
+                <div class="review-value"><code>IPX4 waterproof</code> → <code>IPX4 splash-resistant</code><br><code>Waterproof</code> → <code>IPX4 splash-resistant</code></div>
+              </div>
+              <div class="review-row">
+                <div class="review-label">Final Verdict</div>
+                <div class="review-value verdict">Revise — high severity · L2-E3</div>
+              </div>
+            </div>
+
+            <div class="quote-block" style="border-left-color:var(--green);background:var(--green-soft)">
+              <span class="quote-label">Shipped v2 · 修订后</span>
+              <p><span class="good">IPX4 splash-resistant</span> <span class="tiny">(TikTok / Instagram / YouTube / X)</span></p>
+              <p><span class="good">IPX4 spritzwassergeschützt</span> <span class="tiny">(YouTube-DE)</span></p>
+            </div>
+
+            <p class="evidence-note">Provenance: the finding is from E4's actual issue list; the v2 wording is from the real re-review. Prompt 1.1 is the reusable review brief in my bank. E4's specialized skill adds market rule IDs and JSON fields to the same logic.</p>
+
+            <div class="run-extra">
+              <span class="quote-label">What this changed in my process</span>
+              <p>Now I read E1's approved qualifier before drafting any platform variant. The claim library is the brief; the v1 copy is not.</p>
+              <p class="zh">它改变了我的流程：写任何平台版本之前，先打开 E1 已批准的限定语。卖点库才是任务书，初稿不是。</p>
+            </div>
+          </article>
+        </div>
+
+        <blockquote class="beat">
+          <span class="en">“Waterproof” sounded native. It was also wrong. The review moved my default from <em>“does this read well?”</em> to <em>“does this promise more than the evidence?”</em></span>
+          <span class="zh">“Waterproof”听起来很地道，但它也错得更彻底。审校把我的默认问题从“这句顺不顺”改成了“这句有没有超出证据”。</span>
+        </blockquote>
+      </div>
+    </section>
+
+    <section class="section section-teal" id="vibe-coding">
+      <div class="wrap">
+        <header class="section-head">
+          <div class="section-kicker"><span class="kicker-index">02</span> Vibe Coding · 工具</div>
+          <h2>
+            <span class="en">From 54 rows in a document to a prompt I can find and send.</span>
+            <span class="zh">把 54 行表格，变成一个找得到、用得上的工具。</span>
+          </h2>
+          <div class="bi section-lede">
+            <p class="en">Promptly is a working, local-first prompt library built from the course prompt bank. I specified the product and its taxonomy; Codex implemented the front end with me across seven logged rounds. The result imports all 54 table prompts and both meta prompts, keeps them out of a Word table, and adds the actions a table cannot give me: search, edit, pin, copy, export, and a local Polish step.</p>
+            <p class="zh">Promptly 是一个可运行、优先保存在本地的提示词库，数据来自课程提示词库。我负责产品需求和分类体系，Codex 与我一起完成了七轮有记录的开发和实现。它导入了课程中的 54 条表格 Prompt 和 2 条 Meta Prompt，把提示词从 Word 表格里解放出来，并提供了表格做不到的操作：搜索、编辑、置顶、复制、导出，以及本地的 Polish。</p>
+          </div>
+        </header>
+
+        <div class="app-grid">
+          <figure class="shot">
+            <div class="browser">
+              <div class="browser-bar" aria-hidden="true"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="browser-url">promptly / all prompts</span></div>
+              <img src="assets/promptly-home.png" alt="Promptly dashboard showing 56 prompts in four collections, with search, favorites and category navigation. / Promptly 首页：56 条提示词、四个分类和搜索栏。">
+            </div>
+            <figcaption>
+              <span class="en"><b>The dashboard.</b> 56 prompts, four scene collections, search, favorites, pinning, and one-click copy. The counts are not decorative: Translator 18, TCL 18, Publicis 18, Prompt Optimizer 2.</span>
+              <span class="zh"><b>首页。</b>56 条提示词、四个工作场景、搜索、收藏、置顶和一键复制。数量准确对应最终分类：Translator 18、TCL 18、Publicis 18、Prompt Optimizer 2。</span>
+            </figcaption>
+          </figure>
+
+          <aside class="app-side">
+            <div class="panel">
+              <p class="panel-label">What it makes easier · 它让什么变容易</p>
+              <ul class="benefits">
+                <li>
+                  <span class="benefit-icon">⌕</span>
+                  <div><b>Find the one I need</b><p>Search titles, body text, tags and categories; filter to Translator, TCL, Publicis or Prompt Optimizer.</p><p class="zh">按标题、正文、标签和分类搜索；也可以直接筛选 Translator、TCL、Publicis 或 Prompt Optimizer。</p></div>
+                </li>
+                <li>
+                  <span class="benefit-icon">↗</span>
+                  <div><b>Reuse without retyping</b><p>Copy a prompt in one click, polish it locally, then paste it into the chat. Edit, favorite or pin the version that works.</p><p class="zh">一键复制、本地 Polish，再粘贴到对话；好用的版本可以编辑、收藏或置顶。</p></div>
+                </li>
+                <li>
+                  <span class="benefit-icon">◌</span>
+                  <div><b>Keep the library mine</b><p>Edits save in the browser; JSON import/export moves the library without an account. Polish is a local template, not an external API call.</p><p class="zh">修改保存在浏览器里；JSON 导入/导出让库可以迁移，不需要账号。Polish 使用本地模板，不调用外部 API。</p></div>
+                </li>
+              </ul>
+              <div class="chips">
+                <span class="chip strong">56 prompts imported</span>
+                <span class="chip">4 collections</span>
+                <span class="chip">Local Storage</span>
+                <span class="chip">Responsive</span>
+                <span class="chip">7 logged iterations</span>
+              </div>
+              <div class="app-cta">
+                <a class="btn primary" href="demo/promptly/index.html" target="_blank" rel="noopener">Open the working app <span>↗</span></a>
+                <a class="small-link" href="demo/promptly/index.html" target="_blank" rel="noopener">No install · 无需安装</a>
+              </div>
+            </div>
+
+            <div class="panel" style="padding-top:20px">
+              <p class="panel-label">A small before / after · 一个具体的前后对比</p>
+              <div class="journal">
+                <div class="journal-grid">
+                  <div><b>Before</b>Find the right row in six Word tables; select the cell; paste; fix the font.<span class="zh">在六个 Word 表格里找到对应行，选中、粘贴，再调字体。</span></div>
+                  <div class="arrow">→</div>
+                  <div><b>After</b>Filter Translator, copy one card, and the clipboard toast confirms it.<span class="zh">筛选 Translator，复制一张卡片，复制提示立刻出现。</span></div>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <div class="polish-grid">
+          <div class="polish-copy">
+            <p class="panel-label">The local Polish step · 本地 Polish</p>
+            <h3>When the blank page is the problem.</h3>
+            <p class="zh">当“怎么开头”才是问题。</p>
+            <p class="en">Polish takes an existing prompt and returns a structured rewrite in a chosen direction: more professional, more concise, more detailed, or adjusted for ChatGPT / Claude. The screenshot shows the actual modal: the original is a one-line instruction; the result adds context, task, constraints and an output contract.</p>
+            <p class="zh">Polish 读取已有提示词，按选定方向返回结构化改写：更专业、更简洁、更详细，或适配 ChatGPT / Claude。截图是实际弹窗：原文只有一句指令，结果增加了上下文、任务、约束和输出契约。</p>
+            <div class="polish-code"><span class="en">Original → Polished
+Original: “Read the files and output a bilingual summary, bilingual glossary and key term explanation.”
+Polished: “You are an expert assistant … ## Context … ## Task …”</span><span class="zh">原文 → 优化后
+原文：“读取文件，输出一份中英双语摘要、一份中英双语词汇表，以及关键术语解释。”
+优化后：“你是一名专家助手……## 上下文……## 任务……”</span></div>
+            <div class="beforeafter">
+              <div class="ba before"><small>Before</small>One sentence, no role, no output contract.</div>
+              <div class="ba after"><small>After</small>Role, context, task, constraints, output shape.</div>
+            </div>
+          </div>
+
+          <figure class="shot">
+            <div class="browser">
+              <div class="browser-bar" aria-hidden="true"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="browser-url">promptly / prompt studio</span></div>
+              <img src="assets/promptly-polish.png" alt="Promptly's Polish modal showing the original one-line prompt and its structured polished version. / Promptly 的 Polish 弹窗：原始提示词与结构化优化结果。">
+            </div>
+            <figcaption>
+              <span class="en">Screenshot of the shipped modal. The result is generated locally by a template; the prompt never leaves the browser.</span>
+              <span class="zh">已完成弹窗的截图。结果由本地模板生成，提示词不会离开浏览器。</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="expert-group">
+      <div class="wrap">
+        <header class="section-head">
+          <div class="section-kicker"><span class="kicker-index">03</span> Expert Group · 专家团</div>
+          <h2>
+            <span class="en">The handoff did the heavy lifting.</span>
+            <span class="zh">真正省力的，是交接。</span>
+          </h2>
+          <div class="bi section-lede">
+            <p class="en">I was E3, the copy generator, in a team of one lead and four experts. My job was to turn approved claims and platform rules into publishable copy for TikTok, Instagram, YouTube, X and YouTube-DE, then revise it under E4's review. The workflow's value showed up not in a grand rewrite, but in one clean L2 round: 19 targeted fixes, 22/22 issues closed, and a qualifier that finally had one approved form across five platforms.</p>
+            <p class="zh">我在五人专家团（1 名主理人 + 4 名专家）中担任 E3 文案生成官。我的任务是把已批准卖点和平台规则写成 TikTok、Instagram、YouTube、X、YouTube-DE 的可发布文案，再根据 E4 的审校修订。这个流程的价值不在于“重写一遍”，而在于一轮干净的 L2：19 条定点修改，22/22 条问题关闭，同一个限定语在五个平台上最终只有一个批准的写法。</p>
+          </div>
+        </header>
+
+        <div class="expert-grid">
+          <div class="flow-panel" aria-label="Translation workflow">
+            <div class="flow-head">
+              <h3 class="flow-title">Source → final delivery<span class="zh">源材料 → 最终交付</span></h3>
+              <div class="flow-meta">
+                <span class="en">1 lead + 4 experts · 16 skills</span>
+                <span class="zh">1 主理人 + 4 专家 · 16 个 Skill</span>
+              </div>
+            </div>
+
+            <div class="flow-source">
+              <span class="flow-src-label">Source · 源材料</span>
+              <span class="chip">产品资料 Product pack</span>
+              <span class="chip">平台规则 Platform rules</span>
+              <span class="chip">市场合规 Compliance pack</span>
+            </div>
+
+            <div class="flow-arrow">↓&nbsp; Wave 0</div>
+            <div class="flow-node lead">
+              <div class="node-top"><span class="node-step">Lead · 主理人</span><span class="node-skills">2 skills</span></div>
+              <h4>Handoff contract</h4>
+              <p class="node-desc">6 / 8 / 8 / 10-field schemas. Hard gates: confidence ≥0.6, qualifier 100%, high severity 0, claim IDs complete. <code>handoff-contract</code></p>
+              <p class="node-desc zh">6 / 8 / 8 / 10 字段契约。四条硬闸：置信度 ≥0.6、限定语 100%、高严重度 0、卖点 ID 齐全。</p>
+            </div>
+
+            <div class="flow-arrow">↓&nbsp; Wave 1</div>
+            <div class="flow-split">
+              <div class="flow-node">
+                <div class="node-top"><span class="node-step">E1 · 卖点转化</span><span class="node-skills">4 skills</span></div>
+                <h4>Claim library</h4>
+                <p class="node-desc">6 fields; the approved <code>qualifier</code> is the anchor.</p>
+                <p class="node-desc zh">6 个字段；批准的“限定语”是全链路的锚点。</p>
+              </div>
+              <div class="flow-node">
+                <div class="node-top"><span class="node-step">E2 · 平台策略</span><span class="node-skills">3 skills</span></div>
+                <h4>Platform matrix</h4>
+                <p class="node-desc">8 fields: limits, format, tone, hooks, hashtags, taboos.</p>
+                <p class="node-desc zh">8 个字段：字数、格式、调性、钩子、hashtag、禁忌。</p>
+              </div>
+            </div>
+
+            <div class="flow-arrow">↓&nbsp; Wave 2</div>
+            <div class="flow-node mine">
+              <div class="node-top"><span class="node-step">E3 · 文案生成 <span class="mine-tag">MY ROLE</span></span><span class="node-skills">4 skills</span></div>
+              <h4>Copy set · five platforms</h4>
+              <p class="node-desc">8 fields; cited claim IDs; qualifiers preserved; CTA and tone adapted per platform.</p>
+              <p class="node-desc zh">8 个字段；引用卖点 ID；逐字保留限定语；按平台调整 CTA 与调性。</p>
+            </div>
+
+            <div class="flow-arrow">↓&nbsp; Wave 3</div>
+            <div class="flow-node review">
+              <div class="node-top"><span class="node-step">E4 · 合规审校</span><span class="node-skills">3 skills</span></div>
+              <h4>Issue list</h4>
+              <p class="node-desc">10 fields: platform, location, exact quote, severity, rule ID, claim ID, replacement, responsibility loop.</p>
+              <p class="node-desc zh">10 个字段：平台、位置、原文、严重度、规则 ID、卖点 ID、建议改法、责任回路。</p>
+            </div>
+
+            <div class="flow-arrow">↓&nbsp; Gate D1</div>
+            <div class="gate">
+              <div class="gate-top">
+                <h4 class="gate-title">Merge gate</h4>
+                <span class="gate-rule">4 hard gates</span>
+              </div>
+              <div class="gate-checks">
+                <span>High severity = 0</span><span>Qualifier = 100%</span><span>Claim IDs complete</span><span>Within platform limits</span>
+              </div>
+            </div>
+            <div class="routes">
+              <div class="route pass"><b>Pass</b>Wave 4 lead quality gate → copy set + claim table + revision log + evidence appendix.<span class="zh">Wave 4 主理人终审 → 文案集 + 卖点对照表 + 修订记录 + 证据附录。</span></div>
+              <div class="route fail"><b>Fail</b>Lead routes: L2 → E3 exact edit → E4 re-review · L3 → human/legal for culture or certification.<span class="zh">主理人路由：L2 → E3 定点修改 → E4 复审；L3 → 文化或认证问题转人工/法务。</span></div>
+            </div>
+            <p class="final-line"><b>One loop:</b> the L2 return went through the lead, not around the workflow. E3 edited the quoted phrase; E4 re-checked. Culture and certification stayed human.<span class="zh">一次回路：L2 打回经主理人中转，不绕过流程；E3 只改被点名的句子，E4 复核；文化与认证问题留给人工。</span></p>
+          </div>
+
+          <aside class="side-stack">
+            <div class="contribution">
+              <span class="role">E3 · Copy generator · 文案生成官</span>
+              <h3>I owned the five-platform copy set.<span class="zh">我负责五个平台的文案集。</span></h3>
+              <p>I had to make the same claim work in different tones without changing what it promises.</p>
+              <ul class="plain-list">
+                <li><strong>Four skills:</strong> platform-adapted rewriting, claim-ID citation, CTA generation, qualifier preservation.<span class="zh">四类 Skill：平台适配改写、卖点 ID 引用、CTA 生成、限定语保全。</span></li>
+                <li><strong>Two runs:</strong> baseline Instagram + X; stress TikTok, Instagram, YouTube, X, YouTube-DE.<span class="zh">两次运行：基线 IG + X；压力 TikTok、Instagram、YouTube、X、YouTube-DE。</span></li>
+                <li><strong>One revision:</strong> 19 L2 items across five platform work orders; 22/22 closed in one round.<span class="zh">一轮修订：五个平台工单中的 19 条 L2 项，一轮关闭 22/22。</span></li>
+                <li><strong>Boundary:</strong> severity, legal wording, cultural calls and L3 sign-off stayed with E4, the lead, or a human reviewer.<span class="zh">边界：严重度、法律措辞、文化判断与 L3 签字仍归 E4、主理人或人工审校。</span></li>
+              </ul>
+            </div>
+
+            <div class="handoff">
+              <p class="handoff-label">The handoff that saved repeated work</p>
+              <h3>10 fields came back as an edit list.<span class="zh">10 个字段，回来就是一张修改清单。</span></h3>
+              <p>E4's issue list gave me the platform, paragraph, exact source fragment, severity, evidence, claim ID and replacement. I could fix the quoted phrase instead of re-auditing every post. E1's qualifier was the reference; E4's comparison was the proof.</p>
+              <p class="zh">E4 的问题清单给出平台、段落、原文、严重度、依据、卖点 ID 和精确替换。我改的是被引用的那一句，不是重审整篇。E1 的限定语是参照，E4 的比对是证据。</p>
+              <div class="handoff-chain">
+                <span>E1 qualifier</span><i>→</i><span>E3 copy</span><i>→</i><span>E4 issue</span><i>→</i><span>E3 exact fix</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <div class="run-label">
+          <span class="run-kicker">Test run · 测试运行</span>
+          <div>
+            <h3>One stress line, five platforms.</h3>
+            <p class="run-zh">一条压力测试卖点，五个平台。</p>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="compare">
+            <thead>
+              <tr>
+                <th>Platform · 平台</th>
+                <th>v1 — what E4 caught</th>
+                <th>v2 — what I shipped</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>TikTok</td>
+                <td class="old"><code>30 hours of battery</code></td>
+                <td class="new"><code>up to 30 hours of battery (50% volume, AAC, ANC off)</code></td>
+              </tr>
+              <tr>
+                <td>Instagram</td>
+                <td class="old"><code>30 hours of battery with the case</code></td>
+                <td class="new"><code>up to 30 hours with the case (50% volume, AAC, ANC off)</code></td>
+              </tr>
+              <tr>
+                <td>X</td>
+                <td class="old"><code>30h battery</code></td>
+                <td class="new"><code>Up to 30 h with case (50% vol, AAC)</code></td>
+              </tr>
+              <tr>
+                <td>Instagram<br><span class="tiny">whole caption</span></td>
+                <td class="old"><code>2,392 characters</code> · limit 2,200</td>
+                <td class="new"><code>1,996 characters</code> · limit met</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="metrics">
+          <div class="metric">
+            <small>Qualifier retention · 限定语保留率</small>
+            <b>52.9<span class="arrow">→</span>100%</b>
+            <span>actual v1 → v2 across five platforms</span>
+          </div>
+          <div class="metric">
+            <small>High-severity · 高严重度</small>
+            <b>13<span class="arrow">→</span>0</b>
+            <span>safe to release after one L2 round</span>
+          </div>
+          <div class="metric">
+            <small>Issues closed · 问题关闭</small>
+            <b>22 / 22</b>
+            <span>v1 issue list → v2 re-review</span>
+          </div>
+          <div class="metric">
+            <small>Platform limits · 平台字数</small>
+            <b>4 / 5<span class="arrow">→</span>5 / 5</b>
+            <span>Instagram was 192 characters over</span>
+          </div>
+        </div>
+
+        <p class="baseline-note">The baseline run matters too: Instagram 810 characters, X 210 weighted characters, claim IDs present, high severity 0. The system was not simply strict; it released a clean run and rejected a risky one. The E4 issue list also showed the same 30-hour claim in three different forms. That was not a tone difference; it was a dropped condition.<span class="zh">基线运行同样重要：IG 810 字符、X 210 加权字符、卖点 ID 齐全、高严重度 0。系统不是“越严越好”，而是放行了干净样本、打回了高风险样本。E4 的问题清单还显示，同一个 30 小时卖点在五篇里出现了三种写法。这不是语气差异，而是限定条件被删掉了。</span></p>
+        <div class="source-links no-print">
+          <a href="evidence/PartB_E1_06_实际输出_卖点卡_压力版_v1.md" target="_blank" rel="noopener">E1 claim library · qualifier field</a>
+          <a href="evidence/PartB_E4_08_实际输出_问题清单_压力版_v1.md" target="_blank" rel="noopener">E4 issue list · stress v1</a>
+          <a href="evidence/PartB_E4_11_实际输出_L2复审_压力版_v2.md" target="_blank" rel="noopener">E4 re-review · 22/22 closed</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-reflection" id="reflection">
+      <div class="wrap">
+        <header class="section-head">
+          <div class="section-kicker"><span class="kicker-index">04</span> Reflection · 反思</div>
+          <div class="reflection-top">
+            <h2>
+              <span class="en">Where I would draw the line.</span>
+              <span class="zh">我会把线画在哪里。</span>
+            </h2>
+            <div class="word-count">
+              <b>500 words</b>
+              <span>English reflection · 508 words by count</span>
+              <span>中文译文附后</span>
+            </div>
+          </div>
+          <div class="bi section-lede">
+            <p class="en">What I delegated, what still needed my judgment, and where I would keep the line in the next project. The examples are from Promptly and the Expert Group run on this page.</p>
+            <p class="zh">哪些交给 AI，哪些必须由我判断，以及下一个项目里我会把界线画在哪里。例子来自本页的 Promptly 和 Expert Group 测试运行。</p>
+          </div>
+          <div class="theme-row" aria-label="Course themes">
+            <span class="theme-label">This semester · 本学期</span>
+            <span class="theme-chip strong">Vibe coding</span>
+            <span class="theme-chip">Skill</span>
+            <span class="theme-chip">Harness</span>
+            <span class="theme-chip">Fine-tuning</span>
+          </div>
+        </header>
+
+        <div class="reflection-card">
+          <blockquote class="reflection-quote">
+            <span class="en">Delegate the drafting. <em>Keep the definition of “wrong.”</em></span>
+            <span class="zh">起草可以交出去，<em>“什么算错”的定义不能。</em></span>
+          </blockquote>
+
+          <div class="reflection-grid" style="margin-top:26px">
+            <div class="reflection-col en">
+              <span class="lang-label">English · 508 words</span>
+              <p>The semester changed how I think about delegation. Vibe coding, skills, harnesses, and fine-tuning are not four names for the same thing; they are different places to put control. Vibe coding is strongest at the start of a project: when Promptly began from nothing, Codex turned a brainstorm into working screens I could react to. A preview reduces the cost of a decision. I still chose the four work scenes and the mapping of Data Analyst and SM Operator, but I could see alternatives before committing to them.</p>
+              <p>Skills and harnesses are strongest later, when work must be repeatable. In the Expert Group, 16 skills gave each role a bounded purpose, input, output and success criterion. The harness specified roles, handoffs, fields, hard gates and an L2 loop. That combination turned “review my copy” into an auditable process. When E4 returned a 10-field issue list, I could edit the quoted phrase instead of re-reading five posts. In one revision round, 22/22 issues closed and qualifier retention rose from 52.9% to 100%. The same structure exposed my own optimistic self-check: E4 measured 2,392 characters against a 2,200 limit. The harness held the verification that my prompt alone did not.</p>
+              <p>A skill also became a reusable way of thinking. Prompt 1.1 in my bank asks for issues, exact revisions and a verdict. That structure caught “IPX4 waterproof” against the approved “防溅水” claim and moved me from “does this read well?” to “does this promise more than the evidence?” I now see why a prompt should define success criteria, not just a role. Fine-tuning was the part of the course I did not need in these three artifacts. It is attractive for stable, high-volume patterns such as classification or a consistent brand tone, where labelled examples are plentiful. Fine-tuning can sharpen such a pattern, but it can also bake in stale rules. Our rules, however, changed by market and the evidence had to remain traceable, so skills, retrieval and a harness were more defensible than training a voice I could not inspect.</p>
+              <p>The other place AI fits naturally is repetitive batch work: data labelling, data cleaning, weekly reports, and the 56-prompt extraction here. Once the schema and checks are stable, an agent can take the first pass; I can spot-check exceptions. The danger is accepting a complete-looking output. E2's card said 15 taboos while the JSON had 17; a script caught it. My own v1 passed my self-check but failed E4's measurement. Verification must be independent of the generator.</p>
+              <p>Where would I draw the line? I would delegate from-scratch brainstorming, previews, implementation, first-pass drafting, extraction and batch checks. I would keep the taxonomy, the definition of an unacceptable change, high-risk cultural and legal calls, and final sign-off. I would also refuse to let AI invent evidence: no fake user feedback, no imaginary demo URL, no “verified” label without a source. AI is most useful when it widens the options I can inspect and shortens the repetitive way to them. It should not own the standard by which those options are judged.</p>
+            </div>
+
+            <div class="reflection-col zh">
+              <span class="lang-label">中文译文</span>
+              <p>这个学期改变了我对“交给 AI”的理解。Vibe coding、skill、harness、fine-tuning 不是同一件事的四个名字，而是把控制权放在不同位置的四种做法。Vibe coding 最适合项目从零开始的时候：Promptly 从一张白纸起步，Codex 把我的头脑风暴变成可点击的界面，让我对着结果继续提要求。一个可预览的版本会降低做决定的成本。最终四个工作场景以及 Data Analyst、SM Operator 的归类仍然由我决定，但在定案之前，我先看到了可比较的选项。</p>
+              <p>Skill 和 harness 在后半程更有力，因为这时工作必须可重复。在 Expert Group 里，16 个 skill 给每个角色划定了边界、输入、输出和成功标准；harness 则规定了角色、交接、字段、硬闸和 L2 回路。两者合起来，把“帮我审一下文案”变成了可审计的流程。E4 交回 10 字段问题清单后，我可以直接改被引用的那一句，而不用重读五篇文案。一轮修订后，22/22 条问题关闭，限定语保留率从 52.9% 升到 100%。同一个结构也暴露了我自己的 L1 自检过于乐观：E4 实测 2,392 字符，对 2,200 的上限。Harness 提供了仅靠我的提示词无法完成的核验。</p>
+              <p>Skill 还让我形成了一种可复用的思考方式。提示词库里的 1.1 要求列出问题、给出精确修改、给出结论；这个结构在已批准的“防溅水”卖点前抓到了“IPX4 waterproof”，也把我的问题从“这句读起来顺不顺”改成“这句有没有承诺超出证据”。我现在理解为什么提示词要定义成功标准，而不只是设定角色。Fine-tuning 是这三件作品里没有用到的部分。它适合标签充足、稳定且高频的模式，比如分类或统一的品牌语调；微调能让这种模式更锐利，但也可能把过时的规则固化进去。我们的规则随市场变化，证据必须可追溯，所以在这个项目里，skill、检索和 harness 比训练一个我无法检查的“声音”更可靠。</p>
+              <p>AI 另一个自然适用的地方是高度重复的批量工作：数据标注、数据清洗、周报，以及这次从文档中抽取 56 条提示词。一旦字段和检查稳定，agent 可以先做第一遍，我再抽查例外。风险在于把“看起来完整”当成“已经正确”。E2 的专家卡写 15 条禁忌，JSON 实际是 17 条，脚本抓住了这个差异；我的 v1 也通过了自检，却没过 E4 的测量。验证必须独立于生成者。</p>
+              <p>所以界线在哪里？我会把从零脑暴、可预览原型、实现、首轮起草、信息抽取和批量检查交出去；我会保留分类体系和范围、“不可接受的改动”的定义、高风险文化与法律判断、最终签字。我也会拒绝让 AI 编造证据：不虚构用户反馈，不虚构 Demo 链接，不给没有来源的东西贴“已验证”。AI 最有用的地方，是让我能看到更多选项，并缩短通往这些选项的重复劳动；它不应拥有判断这些选项的标准。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="boundary" aria-label="Delegation boundary">
+          <div class="boundary-card">
+            <span class="b-label">I delegated · 交给 AI</span>
+            <h4>Preparation and first drafts</h4>
+            <p>From-scratch brainstorming, previews, extraction, implementation, first-pass drafts, and batch checks — work that is inspectable and reversible.</p>
+            <p class="zh">从零脑暴、可预览原型、抽取、实现、首轮起草和批量检查——可检查、可回退的工作。</p>
+          </div>
+          <div class="boundary-card keep">
+            <span class="b-label">I kept · 留给自己</span>
+            <h4>Scope, standards, and risk</h4>
+            <p>Taxonomy, the definition of an unacceptable change, high-risk cultural and legal calls, and final sign-off.</p>
+            <p class="zh">分类体系与范围、对“不可接受的改动”的定义、高风险文化与法律判断、最终签字。</p>
+          </div>
+          <div class="boundary-card refuse">
+            <span class="b-label">I refused · 拒绝</span>
+            <h4>Invented evidence</h4>
+            <p>No fake user feedback, no imaginary demo URL, no “verified” claim without a source.</p>
+            <p class="zh">不虚构用户反馈，不虚构 Demo 链接，不给没有来源的结论贴“已验证”。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p><b>Ariel Li · 黎燕丽</b> · 5317 Large Language Model Applications · Bilingual portfolio. Built from the Assignment 1 Prompt Bank, Promptly, and the Part B Expert Group package. No user feedback or live deployment URL is claimed.</p>
+      <div class="foot-right">Prompt Bank · Vibe Coding · Expert Group<br>2026</div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var buttons = document.querySelectorAll('.lang-switch button');
+      function setView(view) {
+        document.body.dataset.view = view;
+        buttons.forEach(function (button) {
+          var active = button.dataset.view === view;
+          button.classList.toggle('active', active);
+          button.setAttribute('aria-pressed', String(active));
+        });
+        try { localStorage.setItem('showcase-view', view); } catch (e) {}
+      }
+      buttons.forEach(function (button) {
+        button.addEventListener('click', function () { setView(button.dataset.view); });
+      });
+      try {
+        var saved = localStorage.getItem('showcase-view');
+        if (saved === 'en' || saved === 'zh' || saved === 'both') setView(saved);
+      } catch (e) {}
+    }());
+  </script>
+</body>
+</html>
