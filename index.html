@@ -1022,27 +1022,39 @@ Polished: “You are an expert assistant … ## Context … ## Task …”</span
 
         <div class="reflection-card">
           <blockquote class="reflection-quote">
-            <span class="en">Delegate the drafting. <em>Keep the definition of “wrong.”</em></span>
-            <span class="zh">起草可以交出去，<em>“什么算错”的定义不能。</em></span>
+            <span class="en">Reflection <em>Use AI Wisely</em></span>
+            <span class="zh">反思<em>明智使用AI</em></span>
           </blockquote>
 
           <div class="reflection-grid" style="margin-top:26px">
             <div class="reflection-col en">
               <span class="lang-label">English · 508 words</span>
-              <p>The semester changed how I think about delegation. Vibe coding, skills, harnesses, and fine-tuning are not four names for the same thing; they are different places to put control. Vibe coding is strongest at the start of a project: when Promptly began from nothing, Codex turned a brainstorm into working screens I could react to. A preview reduces the cost of a decision. I still chose the four work scenes and the mapping of Data Analyst and SM Operator, but I could see alternatives before committing to them.</p>
-              <p>Skills and harnesses are strongest later, when work must be repeatable. In the Expert Group, 16 skills gave each role a bounded purpose, input, output and success criterion. The harness specified roles, handoffs, fields, hard gates and an L2 loop. That combination turned “review my copy” into an auditable process. When E4 returned a 10-field issue list, I could edit the quoted phrase instead of re-reading five posts. In one revision round, 22/22 issues closed and qualifier retention rose from 52.9% to 100%. The same structure exposed my own optimistic self-check: E4 measured 2,392 characters against a 2,200 limit. The harness held the verification that my prompt alone did not.</p>
-              <p>A skill also became a reusable way of thinking. Prompt 1.1 in my bank asks for issues, exact revisions and a verdict. That structure caught “IPX4 waterproof” against the approved “防溅水” claim and moved me from “does this read well?” to “does this promise more than the evidence?” I now see why a prompt should define success criteria, not just a role. Fine-tuning was the part of the course I did not need in these three artifacts. It is attractive for stable, high-volume patterns such as classification or a consistent brand tone, where labelled examples are plentiful. Fine-tuning can sharpen such a pattern, but it can also bake in stale rules. Our rules, however, changed by market and the evidence had to remain traceable, so skills, retrieval and a harness were more defensible than training a voice I could not inspect.</p>
-              <p>The other place AI fits naturally is repetitive batch work: data labelling, data cleaning, weekly reports, and the 56-prompt extraction here. Once the schema and checks are stable, an agent can take the first pass; I can spot-check exceptions. The danger is accepting a complete-looking output. E2's card said 15 taboos while the JSON had 17; a script caught it. My own v1 passed my self-check but failed E4's measurement. Verification must be independent of the generator.</p>
-              <p>Where would I draw the line? I would delegate from-scratch brainstorming, previews, implementation, first-pass drafting, extraction and batch checks. I would keep the taxonomy, the definition of an unacceptable change, high-risk cultural and legal calls, and final sign-off. I would also refuse to let AI invent evidence: no fake user feedback, no imaginary demo URL, no “verified” label without a source. AI is most useful when it widens the options I can inspect and shortens the repetitive way to them. It should not own the standard by which those options are judged.</p>
+              <p>This semester has broadened my understanding of what it means to “delegate tasks to AI”. Vibe coding, skills, harnesses, fine-tuning, workflows, agents, and expert panels are not seven different names for the same thing. Rather, they represent seven approaches that place control at different points in the process.</p>
+              <p>For projects starting from scratch, it is worth discussing the initial ideas with AI first. When developing Promptly, I started by discussing its intended features with Copilot. Codex then turned my brainstorming into a clickable interface. After testing it myself and gathering feedback from others, I asked Codex to make further improvements. A well-informed decision reduces the effort required for implementation. With just three rounds of conversation with Codex, I was able to get the product I wanted.</p>
+              <p>Skills can also be useful for repetitive tasks and team projects that involve processing large volumes of work. Since these tasks typically follow consistent procedures and standards, creating a skill can not only improve efficiency but also ensure consistent outputs. For example, in data cleaning and entry, AI can review individual records, summarise information, add labels, and classify data, leaving data analysts to focus on reviewing the results.</p>
+              <p>Taking this a step further, the review process itself could be turned into a skill or agent. Connecting these stages would create an end-to-end workflow.</p>
+              <p>Fine-tuning has also helped me understand both the value and limitations of model customisation. Through examples and feedback, a model can become better suited to a specific task. However, fluent output does not necessarily mean that the facts, terminology, or cultural judgements are correct. Our fine-tuning project, Translating Internet Slang, taught me several important lessons:</p>
+              <p>a)	Format the training data properly. A greater variety of prompts and input styles can help improve the model's adaptability.</p>
+              <p>b)	Keep the training and test sets relevant but distinct. The examples used for fine-tuning, training, and testing should be related while remaining sufficiently different. The training set should never be reused as the test set.</p>
+              <p>c)	Establish consistent evaluation criteria. A standardised framework is necessary to assess the model's performance objectively.</p>
+              <p>So, where should the boundary lie?</p>
+              <p>Human judgement remains essential when evidence is incomplete or the consequences depend heavily on context. For example, the copy generated by the Marketing Copywriting Expert Panel needs to be checked against platform guidelines, while its illustrative scenarios require additional quality and risk assessments. This is why human review remains an important safeguard.</p>
+              <p>Going forward, I plan to delegate brainstorming, structured drafting, repetitive conversions, and preliminary screening to AI, provided that the inputs are clear and the outputs can be traced back to their sources. Ambiguities in source texts, cultural nuances, legal claims, risk-related decisions, and final approval must remain the responsibility of the human operator.</p>
+              <p>Drawing on what I have learned from legal translation, adding appropriate disclaimers may also be an effective way to manage risk. Similar disclaimers are already widely used by AI tools and even included in AI-generated content.</p>
             </div>
 
             <div class="reflection-col zh">
               <span class="lang-label">中文译文</span>
-              <p>这个学期改变了我对“交给 AI”的理解。Vibe coding、skill、harness、fine-tuning 不是同一件事的四个名字，而是把控制权放在不同位置的四种做法。Vibe coding 最适合项目从零开始的时候：Promptly 从一张白纸起步，Codex 把我的头脑风暴变成可点击的界面，让我对着结果继续提要求。一个可预览的版本会降低做决定的成本。最终四个工作场景以及 Data Analyst、SM Operator 的归类仍然由我决定，但在定案之前，我先看到了可比较的选项。</p>
-              <p>Skill 和 harness 在后半程更有力，因为这时工作必须可重复。在 Expert Group 里，16 个 skill 给每个角色划定了边界、输入、输出和成功标准；harness 则规定了角色、交接、字段、硬闸和 L2 回路。两者合起来，把“帮我审一下文案”变成了可审计的流程。E4 交回 10 字段问题清单后，我可以直接改被引用的那一句，而不用重读五篇文案。一轮修订后，22/22 条问题关闭，限定语保留率从 52.9% 升到 100%。同一个结构也暴露了我自己的 L1 自检过于乐观：E4 实测 2,392 字符，对 2,200 的上限。Harness 提供了仅靠我的提示词无法完成的核验。</p>
-              <p>Skill 还让我形成了一种可复用的思考方式。提示词库里的 1.1 要求列出问题、给出精确修改、给出结论；这个结构在已批准的“防溅水”卖点前抓到了“IPX4 waterproof”，也把我的问题从“这句读起来顺不顺”改成“这句有没有承诺超出证据”。我现在理解为什么提示词要定义成功标准，而不只是设定角色。Fine-tuning 是这三件作品里没有用到的部分。它适合标签充足、稳定且高频的模式，比如分类或统一的品牌语调；微调能让这种模式更锐利，但也可能把过时的规则固化进去。我们的规则随市场变化，证据必须可追溯，所以在这个项目里，skill、检索和 harness 比训练一个我无法检查的“声音”更可靠。</p>
-              <p>AI 另一个自然适用的地方是高度重复的批量工作：数据标注、数据清洗、周报，以及这次从文档中抽取 56 条提示词。一旦字段和检查稳定，agent 可以先做第一遍，我再抽查例外。风险在于把“看起来完整”当成“已经正确”。E2 的专家卡写 15 条禁忌，JSON 实际是 17 条，脚本抓住了这个差异；我的 v1 也通过了自检，却没过 E4 的测量。验证必须独立于生成者。</p>
-              <p>所以界线在哪里？我会把从零脑暴、可预览原型、实现、首轮起草、信息抽取和批量检查交出去；我会保留分类体系和范围、“不可接受的改动”的定义、高风险文化与法律判断、最终签字。我也会拒绝让 AI 编造证据：不虚构用户反馈，不虚构 Demo 链接，不给没有来源的东西贴“已验证”。AI 最有用的地方，是让我能看到更多选项，并缩短通往这些选项的重复劳动；它不应拥有判断这些选项的标准。</p>
+              <p>这个学期丰富了我对“交给 AI”的理解。Vibe coding、skill、harness、fine-tuning、workflow、agent、专家团不是同一件事的七个名字，而是把控制权放在不同位置的七种做法。</p>
+              <p>从零开始的项目不妨先与AI聊一下思路。在制作Promptly 初期，我先与Copilot对话拟定其成果需实现的功能，Codex 把我的头脑风暴变成可点击的界面，通过自己与他人的使用体验，收集整改意见，对结果继续提出修改要求。一个高效的决定会降低做动作的成本，我只通过与Codex的3次对话即得到了自己想要的成品。</p>
+              <p>Skill 在重复性高的工作或需要批量完成的团队工作也有一定优势。由于这类型工作都需要批量操作且标准相对一致，制定一个skill不仅可以快速提高效率，也可以统一输出结果。如在数据清洗工作、录入工作中，可以让AI来进行逐一总结、标记、判断性质，数据分析师仅做后续审核工作即可。</p>
+              <p>如果再进一步，审核也可以做成一个skill或agent，一整个跑通起来就是一条workflow。</p>
+              <p>微调则让我理解模型适配的价值和局限。通过示例和反馈，模型可以更适合具体任务，但流畅并不代表事实、术语或文化判断正确。我们的微调项目是《网络流行语翻译》，学习到的经验是：</p>
+              <p>1)	训练集要以合适的格式导入，问法越多元越好;</p>
+              <p>2)	微调提供的学习样本、训练集、测试集应该保持相关的同时有所不同，不能用训练集进行测试；</p>
+              <p>3)	需要有统一的评价标准来衡量测试结果。</p>
+              <p>所以界线在哪里？</p>
+              <p>当证据不完整或后果依赖语境时，仍需要人工的判断。《市场营销文案专家团》里的 文案需要结合平台规则审查，示例情况需要质量风险检查，因此人工复核上保险。未来我会把头脑风暴、结构化起草、重复转换和初筛交给 AI，前提是输入明确且输出可追溯。源文歧义、文化细节、法律声称、风险取舍和最终批准仍需由操作人负责，结合法律翻译学习内容，或许加入免责声明会是一项有效的避险手段，而类似声明也出现在很多AI工具甚至AI输出内容中</p>
             </div>
           </div>
         </div>
